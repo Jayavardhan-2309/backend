@@ -10,12 +10,18 @@ const amountRoutes = require('./routes/amountRoutes');
 const authRoutes = require('./routes/authRoutes');
 
 const app = express();
-const corsOptions = {
-  origin: ['https://your-frontend.netlify.app'], // 👈 your deployed Netlify URL
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
-  credentials: true,
-};
+const cors = require('cors');
+
+app.use(cors({
+  origin: [
+    'https://smartpa.netlify.app',
+    'http://localhost:3000'
+  ],
+  methods: ['GET','POST','PUT','DELETE','OPTIONS'],
+  credentials: true
+}));
+
+app.options('*', cors()); // important for preflight
 
 app.use(cors(corsOptions));
 

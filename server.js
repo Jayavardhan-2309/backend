@@ -10,7 +10,6 @@ const amountRoutes = require('./routes/amountRoutes');
 const authRoutes = require('./routes/authRoutes');
 
 const app = express();
-const cors = require('cors');
 
 app.use(cors({
   origin: [

@@ -23,8 +23,7 @@ const corsOptions = {
   credentials: true,
 };
 
-app.use(cors(corsOptions));
-app.options('*', cors()); // ✅ handle preflight
+app.use(cors(corsOptions)); // ✅ handle preflight
 
 app.use(express.json());
 app.use('/uploads', express.static('uploads'));
